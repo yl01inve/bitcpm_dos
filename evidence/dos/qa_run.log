@@ -1,0 +1,23 @@
+[page] Failed to load resource: the server responded with a status of 404 (Not Found)
+[page] Can't open IndexedDB cache Can't upgrade cache database
+[page] The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)
+[page] [object ExitStatus]
+### backend=dosboxX mem=768 cmd=M0.EXE MODEL.BIN -z TOK.BIN --chat "What is the capital of France?" --greedy -n 4
+ Welcome to js-dos/DOSBox-X !                       vjsdos, Unix SDL2, 32-bit                                                                                Getting started with DOSBox-X:                                                                                                                              Type HELP to see the list of shell commands, INTRO for a brief introduction.  You can also complete various tasks in DOSBox-X through the drop-down menus.  Example: Try select the TrueType font or OpenGL pixel-perfect output option.                                                                                Useful default shortcuts:                                                                                                                                   - switch between windowed and full-screen mode with key combination F12 + F   - launch Configuration Tool using F12 + C, and Mapper Editor using F12 + M    - increase or decrease the emulation speed with F12 + Plus or F12 + Minus                                                                                   js-dos/DOSBox-X project on the web:                                                                                                                         Homepage of project: https://jsdos.com/              Complete DOS emulations  DOSBox-X guides: https://dosbox-x.com/wiki           DOS, Windows 3.x and 9x  Issue or suggestion: https://github.com/caiiiycuk/js-dos/issues              HAVE FUN WITH js-dos/DOSBox-X !                                                
+Z:\>mount c mnt
+Drive C is mounted as local directory mnt/
+Z:\>c:
+C:\>cd csdpmi
+C:\CSDPMI>CWSDPMI.EXE
+C:\CSDPMI>cd ..
+C:\>M0.EXE MODEL.BIN -z TOK.BIN --chat "What is the capital of France?" --greedy -n 4
+mem after model load: DPMI free_pages=547384 KB largest_block=677872 KB total_physical=784944 KB
+mem after model load: go32 remaining physical=547372 KB virtual=677872 KB
+loaded model: dim=1024 hidden=4096 layers=24 heads=16 kv=2 vocab=73448 seq=256
+scales: emb=12 res=0.285773814 logit=4 rms_eps=1e-05
+tokenizer: bos=1 eos=2 im_start=73441 im_end=73440
+prefill: 17 tokens in 1931.264 s = 0.009 tok/s
+reply: Paris<|im_end|><|im_end|>
+decode: 4 tokens in 358.681 s = 0.0112 tok/s
+C:\>exit
+

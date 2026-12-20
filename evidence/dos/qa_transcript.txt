@@ -1,0 +1,17 @@
+[44;1m[0m[44;1m [32mWelcome to js-dos/DOSBox-X !   [33m                    vjsdos, Unix SDL2, 32-bit[37m [0m[44;1m                                                                              [0m[44;1m [36mGetting started with DOSBox-X:                                              [37m [0m[44;1m                                                                              [0m[44;1m Type [32mHELP[37m to see the list of shell commands, [32mINTRO[37m for a brief introduction. [0m[44;1m You can also complete various tasks in DOSBox-X through the [33mdrop-down menus[37m. [0m[44;1m [32mExample[37m: Try select the [33mTrueType font[37m or [33mOpenGL pixel-perfect[37m output option. [0m[44;1m                                                                              [0m[44;1m [36mUseful default shortcuts:                                                   [37m [0m[44;1m                                                                              [0m[44;1m - switch between windowed and full-screen mode with key combination [31mF12 [37m+ [31mF[37m [37m [0m[44;1m - launch [33mConfiguration Tool[37m using [31mF12 [37m+ [31mC[37m[37m, and [33mMapper Editor[37m using [31mF12 [37m+ [31mM[37m  [37m [0m[44;1m - increase or decrease the emulation speed with [31mF12 [37m+ [31mPlus[37m[37m or [31mF12 [37m+ [31mMinus[37m   [37m [0m[44;1m                                                                              [0m[44;1m [36mjs-dos/DOSBox-X project on the web:                                         [37m [0m[44;1m                                                                              [0m[44;1m [32mHomepage of project[37m: [33mhttps://jsdos.com/              [36mComplete DOS emulations[37m [0m[44;1m [32mDOSBox-X guides[37m: [33mhttps://dosbox-x.com/wiki[32m           [36mDOS, Windows 3.x and 9x[37m [0m[44;1m [32mIssue or suggestion[37m: [33mhttps://github.com/caiiiycuk/js-dos/issues             [37m [0m[44;1m[0m[32mHAVE FUN WITH js-dos/DOSBox-X !                                                [0m
+Z:\>mount c mnt
+Drive C is mounted as local directory mnt/
+Z:\>c:
+C:\>cd csdpmi
+C:\CSDPMI>CWSDPMI.EXE
+C:\CSDPMI>cd ..
+C:\>M0.EXE MODEL.BIN -z TOK.BIN --chat "What is the capital of France?" --greedy -n 4
+mem after model load: DPMI free_pages=547384 KB largest_block=677872 KB total_physical=784944 KB
+mem after model load: go32 remaining physical=547372 KB virtual=677872 KB
+loaded model: dim=1024 hidden=4096 layers=24 heads=16 kv=2 vocab=73448 seq=256
+scales: emb=12 res=0.285773814 logit=4 rms_eps=1e-05
+tokenizer: bos=1 eos=2 im_start=73441 im_end=73440
+prefill: 17 tokens in 1931.264 s = 0.009 tok/s
+reply: Paris<|im_end|><|im_end|>
+decode: 4 tokens in 358.681 s = 0.0112 tok/s
+C:\>exit

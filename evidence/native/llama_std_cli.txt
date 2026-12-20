@@ -1,0 +1,37 @@
+
+
+Loading model... |-\|/ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b1-61dbf49
+model      : model/bitcpm4-0.5b-tq2_0.gguf
+ftype      : TQ2_0 - 2.06 bpw ternary
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> <|im_start|>user
+What is the capital of France?<|im_end|>
+<|im_start|>assistant
+
+The capital of France is Paris.<|im_end|>
+
+[ Prompt: 732.8 t/s | Generation: 158.9 t/s ]
+
+> 
+
+Exiting...

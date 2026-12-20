@@ -1,0 +1,11 @@
+Log start
+main: build = 1 (40d4ad0)
+main: built with cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0 for x86_64-linux-gnu
+main: seed  = 1797737127
+CPU: using device CPU - 19727 MiB free
+gguf_init_from_file: tensor 'blk.0.attn_q.weight' has unsupported type 35
+llama_model_load: error loading model: llama_model_loader: failed to load model from model/bitcpm4-0.5b-tq2_0.gguf
+
+llama_model_load_from_file: failed to load model
+llama_init_from_gpt_params: error: failed to load model 'model/bitcpm4-0.5b-tq2_0.gguf'
+main: error: unable to load model

@@ -1,0 +1,28 @@
+=== tokenization ===
+llama : prompt tokens (17): 1 73441 3060 5 5856 1410 1358 8107 1379 8360 74 73440 59320 5 73441 16434 5
+prompt tokens (17): 1 73441 3060 5 5856 1410 1358 8107 1379 8360 74 73440 59320 5 73441 16434 5
+detok: "<s><|im_start|> user
+
+=== top5 after fixed chat prompt ===
+--- llama-std ---
+top5 after prompt:
+  top1 id=3837 logit=14.047848 piece="Par"
+  top2 id=2219 logit=12.749387 piece="The"
+  top3 id=5 logit=11.204626 piece="
+"
+  top4 id=59376 logit=10.264400 piece="L"
+  top5 id=59399 logit=9.630595 piece="["
+greedy: 3837(Par) 1360(is) 73440() 73440() 73440() 73440() 73440() 73440()
+--- ours (run.c) ---
+  top1 id=3837 logit=14.024624 tok="Par"
+  top2 id=2219 logit=12.775467 tok="The"
+  top3 id=5 logit=11.271814 tok="
+  top4 id=59376 logit=10.199663 tok="L"
+  top5 id=59399 logit=9.631359 tok="["
+reply: Par
+
+=== greedy sequence (llama-std) ===
+greedy: 3837(Par) 1360(is) 73440() 73440() 73440() 73440() 73440() 73440()
+=== greedy sequence (ours) ===
+reply: Paris<|im_end|><|im_end|><|im_end|><|im_end|>
+decode: 6 tokens in 2.356 s = 2.5466 tok/s

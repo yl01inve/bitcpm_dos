@@ -1,0 +1,23 @@
+[page] Failed to load resource: the server responded with a status of 404 (Not Found)
+[page] Can't open IndexedDB cache Can't upgrade cache database
+[page] The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)
+[page] [object ExitStatus]
+### backend=dosboxX mem=768 cmd=M0.EXE MODEL.BIN -z TOK.BIN -i hi --greedy -n 2
+ Welcome to js-dos/DOSBox-X !                       vjsdos, Unix SDL2, 32-bit                                                                                Getting started with DOSBox-X:                                                                                                                              Type HELP to see the list of shell commands, INTRO for a brief introduction.  You can also complete various tasks in DOSBox-X through the drop-down menus.  Example: Try select the TrueType font or OpenGL pixel-perfect output option.                                                                                Useful default shortcuts:                                                                                                                                   - switch between windowed and full-screen mode with key combination F12 + F   - launch Configuration Tool using F12 + C, and Mapper Editor using F12 + M    - increase or decrease the emulation speed with F12 + Plus or F12 + Minus                                                                                   js-dos/DOSBox-X project on the web:                                                                                                                         Homepage of project: https://jsdos.com/              Complete DOS emulations  DOSBox-X guides: https://dosbox-x.com/wiki           DOS, Windows 3.x and 9x  Issue or suggestion: https://github.com/caiiiycuk/js-dos/issues              HAVE FUN WITH js-dos/DOSBox-X !                                                
+Z:\>mount c mnt
+Drive C is mounted as local directory mnt/
+Z:\>c:
+C:\>cd csdpmi
+C:\CSDPMI>CWSDPMI.EXE
+C:\CSDPMI>cd ..
+C:\>M0.EXE MODEL.BIN -z TOK.BIN -i hi --greedy -n 2
+mem after model load: DPMI free_pages=547384 KB largest_block=677872 KB total_physical=784944 KB
+mem after model load: go32 remaining physical=547372 KB virtual=677872 KB
+loaded model: dim=1024 hidden=4096 layers=24 heads=16 kv=2 vocab=73448 seq=256
+scales: emb=12 res=0.285773814 logit=4 rms_eps=1e-05
+tokenizer: bos=1 eos=2 im_start=73441 im_end=73440
+prefill: 2 tokens in 286.319 s = 0.007 tok/s
+reply: atus anterior
+decode: 2 tokens in 142.253 s = 0.0141 tok/s
+C:\>exit
+

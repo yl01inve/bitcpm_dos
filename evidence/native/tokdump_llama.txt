@@ -1,0 +1,13 @@
+prompt tokens (17): 1 73441 3060 5 5856 1410 1358 8107 1379 8360 74 73440 59320 5 73441 16434 5
+detok: " user
+What is the capital of France? 
+ assistant
+"
+top5 after prompt:
+  top1 id=3837 logit=14.047848 piece="Par"
+  top2 id=2219 logit=12.749387 piece="The"
+  top3 id=5 logit=11.204626 piece="
+"
+  top4 id=59376 logit=10.264400 piece="L"
+  top5 id=59399 logit=9.630595 piece="["
+greedy: 3837(Par) 1360(is) 73440() 73440() 73440() 73440() 73440() 73440()

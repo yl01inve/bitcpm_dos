@@ -1,0 +1,16 @@
+### native greedy 32 tokens, chat Q
+loaded model: dim=1024 hidden=4096 layers=24 heads=16 kv=2 vocab=73448 seq=256
+scales: emb=12 res=0.285773814 logit=4 rms_eps=1e-05
+tokenizer: bos=1 eos=2 im_start=73441 im_end=73440
+prefill: 17 tokens in 10.802 s = 1.574 tok/s
+reply: Paris<|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|><|im_end|>
+decode: 32 tokens in 14.124 s = 2.2656 tok/s
+
+### native temp=0.8 top_p=0.8 seed=1234, 32 tokens
+loaded model: dim=1024 hidden=4096 layers=24 heads=16 kv=2 vocab=73448 seq=256
+scales: emb=12 res=0.285773814 logit=4 rms_eps=1e-05
+tokenizer: bos=1 eos=2 im_start=73441 im_end=73440
+prefill: 17 tokens in 8.081 s = 2.104 tok/s
+reply: Paris<|im_end|><|im_end|>
+Paris is the capital city of France. It is located in the northern part of the country, on the Seine River.<|im_end|>
+decode: 32 tokens in 14.043 s = 2.2788 tok/s

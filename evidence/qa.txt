@@ -1,0 +1,23 @@
+TASK 26 Phase E - Q&A sample (used by the browser demo)
+
+Question: What is the capital of France?
+Answer  : Paris
+
+Chat prompt string:
+<|im_start|>user
+What is the capital of France?<|im_end|>
+<|im_start|>assistant
+
+Prompt token ids (17, includes BOS):
+1 73441 3060 5 5856 1410 1358 8107 1379 8360 74 73440 59320 5 73441 16434 5
+
+Greedy generated ids: 3837 "Par", 1360 "is", 73440 "<|im_end|>"
+Detokenized answer : Paris
+
+Verification:
+- native x86-64 src/run.c: identical tokenization, top-5 and greedy tokens vs
+  llama.cpp on the same GGUF (evidence/native/compare.txt).
+- DOS build/M0.EXE under DOSBox-X (backend dosboxX, memsize=768, xms=true):
+    prefill 17 tokens / 1931.264 s = 0.0088 tok/s (113.6 s/tok)
+    decode   4 tokens /  358.681 s = 0.0112 tok/s ( 89.7 s/tok)
+    transcript evidence/dos/qa_transcript.txt ; screenshot evidence/dos/screen.png

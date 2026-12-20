@@ -1,0 +1,8 @@
+arch=minicpm dim=1024 hidden=4096 layers=24 heads=16 kv_heads=2 vocab=73448
+rms_eps=1e-05 emb_scale=12 res_scale=0.2857738137 logit_scale=4 ctx_orig=32768
+rope_long len=32 rope_short len=32
+data_off=1690208 file_size=244767584 expected_end=244767584 slack=0
+contiguous end=244767584 total_weight_bytes=243077376
+model.bin bytes=243077436 (header=316 weights=243077120)
+tokenizer.bin bytes=1087734 vocab=73448
+meta.json written

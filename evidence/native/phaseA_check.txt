@@ -1,0 +1,13 @@
+model.bin size: 243077436 bytes = 243.08 MB
+tokenizer.bin size: 1087734 vocab: 73448
+header fields: dim 1024 hidden 4096 layers 24 heads 16 kv 2 seq 256 ctx 32768
+scales: emb 12.0 res 0.2857738137245178 logit 4.0 rope_theta 10000.0
+rope_long[0:4]: [1.00044, 1.06684, 1.16314, 1.30257]
+tensors: 218 weight_bytes: 243077120
+  count 49 dims (1024,) type 0
+  count 48 dims (1024, 1024) type 35
+  count 48 dims (1024, 128) type 35
+  count 48 dims (1024, 4096) type 35
+  count 24 dims (4096, 1024) type 35
+  count 1 dims (1024, 73448) type 1
+per-tensor nbytes mismatches: 0

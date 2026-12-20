@@ -120,6 +120,32 @@ decode: 4 tokens in 358.681 s = 0.0112 tok/s
 
 ---
 
+## Evidence / 實驗結果
+
+Native x86-64 與 llama.cpp 在同一份 GGUF 上對照（tokenization、top-5、greedy
+逐 token 相同），加上 DOSBox-X 實跑逐字稿與瀏覽器 demo 證據：
+The native x86-64 engine matches llama.cpp on the same GGUF (identical
+tokenization, top-5 and greedy tokens), with DOSBox-X transcripts and browser
+evidence:
+
+- `evidence/native/compare.txt` — native x86-64 `src/run.c` vs llama.cpp：
+  tokenization、top-5 logits、greedy token 序列完全相同；native 量到
+  **prefill ~1.6–2.1 tok/s、decode ~2.3–2.5 tok/s**。
+- `evidence/native/run_native.txt` — native greedy / temperature 生成與計時。
+- `evidence/native/tokens_native.txt`, `evidence/native/tokdump_llama.txt` —
+  兩邊的 token dump（我們與 llama.cpp）。
+- `evidence/qa.txt` — Q&A 範例（France → Paris）與驗證數字。
+- `evidence/dos/qa_transcript.txt` — DOSBox-X `M0.EXE` 實跑逐字稿：
+  prefill 17 tokens / 1931.264 s = **0.0088 tok/s**、
+  decode 4 tokens / 358.681 s = **0.0112 tok/s**，答案 **Paris**。
+- `evidence/dos/m0_transcript.txt`, `evidence/dos/quick_transcript.txt`,
+  `evidence/dos/*.log`, `evidence/dos/screen.png` — 其他 DOS 執行與截圖。
+- `native/tokdump.cpp` — 參考 token-dump harness（llama.cpp 移除 TQ2_0 後改用）。
+- `demo/evidence/` — 本機與 GitHub Pages 的 headless Chrome 瀏覽器實跑證據
+  （`verify_*` / `live_*` PNG 與 stdout）。
+
+---
+
 ## 如何建置 / How to build
 
 ```bash

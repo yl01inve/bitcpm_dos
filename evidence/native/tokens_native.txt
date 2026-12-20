@@ -1,0 +1,8 @@
+loaded model: dim=1024 hidden=4096 layers=24 heads=16 kv=2 vocab=73448 seq=256
+scales: emb=12 res=0.285773814 logit=4 rms_eps=1e-05
+tokenizer: bos=1 eos=2 im_start=73441 im_end=73440
+prompt tokens (17): 1 73441 3060 5 5856 1410 1358 8107 1379 8360 74 73440 59320 5 73441 16434 5
+detok: "<s><|im_start|> user
+What is the capital of France?<|im_end|> 
+<|im_start|> assistant
+"
