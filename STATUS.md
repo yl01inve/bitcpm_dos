@@ -125,3 +125,15 @@ validation vs llama.cpp, then DOS (DJGPP) build under DOSBox-X, produce Q&A.
   verify_300s..3000s.png (mid-run proof).
 - Cosmetic fix after the run: guard decode-line rendering against repeats.
 - repo created: https://github.com/yl01inve/bitcpm_dos (public).
+
+## Phase F: LIVE headless verification (published Pages) PASS
+- https://yl01inve.github.io/bitcpm_dos/demo/ loaded in headless Chrome,
+  Start clicked; live model download -> sha1 -> DOSBox-X -> XMS.
+    prefill: 17 tokens in 2378.132 s = 0.007 tok/s
+    reply: Paris<|im_end|><|im_end|>
+    decode: 4 tokens in 413.297 s = 0.0097 tok/s
+  LIVE DONE at 2833 s: answer=Paris, verified=true.
+- evidence: demo/evidence/live_final.png, live_stdout.txt, live_300..1200s.png.
+- Live part0 sha1 = 558aa4f4... (matches), bundle + manifest live sha1 match local.
+- Overlay decode-line idempotency fix applied + unit-tested via feed() hook.
+- Repo: https://github.com/yl01inve/bitcpm_dos commit 3414634 (fix commit next).

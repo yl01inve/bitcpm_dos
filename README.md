@@ -93,13 +93,14 @@ DJGPP's `malloc` services it from extended (XMS) memory managed by CWSDPMI.
 |---|---|---|
 | Native x86-64 (`gcc -O2`) | ~2.1 tok/s | ~2.3 tok/s |
 | DOSBox-X (reference run) | 0.0088 tok/s (≈113.6 s/token) | 0.0112 tok/s (≈89.7 s/token) |
-| DOSBox-X (live headless Chrome, busy host) | 0.006 tok/s (2698.3 s / 17 tok) | 0.0084 tok/s (477.4 s / 4 tok) |
+| DOSBox-X (local headless Chrome) | 0.006 tok/s (2698.3 s / 17 tok) | 0.0084 tok/s (477.4 s / 4 tok) |
+| DOSBox-X (live GitHub Pages, headless Chrome) | 0.007 tok/s (2378.1 s / 17 tok) | 0.0097 tok/s (413.3 s / 4 tok) |
 
-DOSBox-X 一問一答（17-token prompt、greedy 4 tokens）約 **40–54 分鐘**，
+DOSBox-X 一問一答（17-token prompt、greedy 4 tokens）約 **40–55 分鐘**，
 瀏覽器 demo 會顯示下載進度、prefill 狀態與 decode 後的 tok/s。
 A full Q&A under DOSBox-X takes roughly 40–55 minutes; the browser demo streams
-the answer and shows the tok/s afterwards. 本機 headless Chrome 實跑證據在
-`demo/evidence/`（`verify_final.png`、`verify_stdout.txt`）。
+the answer and shows the tok/s afterwards. 本機與線上的 headless Chrome 實跑證據在
+`demo/evidence/`（`verify_final.png`、`live_final.png`、`*_stdout.txt`）。
 
 ---
 

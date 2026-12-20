@@ -77,6 +77,7 @@
         ANSWER = $("answer"), ANSWER_ROW = $("answerRow"), TIMINGS = $("timings");
   const START = $("start");
   let props = null, ci = null, raw = "", phase = "idle", decodeSeen = 0, tPrefillDone = 0;
+  let prefillLine = "";
 
   function log(s) { LOG.textContent += s + "\n"; LOG.scrollTop = LOG.scrollHeight; }
   function status(s) { STATUS.innerHTML = '<span class="k">status:</span> ' + s; }
@@ -138,7 +139,8 @@
     if (pm && phase !== "decode" && phase !== "done") {
       phase = "decode"; tPrefillDone = performance.now(); decodeSeen = 0;
       TIMINGS.style.display = "block";
-      TIMINGS.innerHTML = '<span class="k">prefill:</span> <span class="ok">' + pm[1] + " tokens in " + pm[2] + " s = " + pm[3] + " tok/s</span> &nbsp; <span class=\"k\">decoding…</span>";
+      prefillLine = '<span class="k">prefill:</span> <span class="ok">' + pm[1] + " tokens in " + pm[2] + " s = " + pm[3] + " tok/s</span>";
+      TIMINGS.innerHTML = prefillLine + ' &nbsp; <span class="k">decoding…</span>';
       status("prefill done (" + pm[3] + " tok/s). Decoding greedy reply…");
       log("prefill: " + pm[0]);
     }
@@ -161,7 +163,7 @@
     if (dm && phase !== "done") {
       phase = "done";
       TIMINGS.style.display = "block";
-      TIMINGS.innerHTML = TIMINGS.innerHTML.replace(/<span class="k">decoding…<\/span>/, "") +
+      TIMINGS.innerHTML = prefillLine +
         ' &nbsp; <span class="k">decode:</span> <span class="ok">' + dm[1] + " tokens in " + dm[2] + " s = " + dm[3] + " tok/s</span>";
       status('<span class="ok">done</span>');
       progress(1);
@@ -224,7 +226,8 @@
     answer: function () { return ANSWER.textContent; },
     timings: function () { return TIMINGS.textContent; },
     status: function () { return STATUS.textContent; },
-    log: function () { return LOG.textContent; }
+    log: function () { return LOG.textContent; },
+    feed: function (s) { parseStdout(s); }
   };
 })();
 </script>
