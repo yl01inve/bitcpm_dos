@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bitcpm_dos — MiniCPM4 0.5B (TQ2_0) inside DOSBox-X</title>
+<link rel="stylesheet" href="./jsdos-dist/js-dos.css">
+<script src="./jsdos-dist/js-dos.js"></script>
+<style>
+  html, body { height: 100%; margin: 0; background: #0b0d12; color: #e8e8e8;
+               font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  #dos { position: fixed; inset: 0; }
+  #overlay { position: fixed; top: 0; left: 0; right: 0; pointer-events: none;
+             padding: 10px 12px; display: flex; justify-content: center; }
+  .panel { pointer-events: auto; width: min(920px, 96vw);
+           background: rgba(8, 12, 20, 0.88); border: 1px solid #2c3b55;
+           border-radius: 10px; padding: 10px 14px; box-shadow: 0 6px 24px #000a;
+           font-size: 13px; line-height: 1.45; }
+  .panel h1 { font-size: 15px; margin: 0 0 6px; color: #8fd3ff; }
+  .row { margin: 3px 0; }
+  .k { color: #7f8ea8; }
+  .q { color: #ffd479; }
+  .a { color: #7dffa8; font-weight: 700; font-size: 18px; }
+  .err { color: #ff8a8a; }
+  .ok { color: #7dffa8; }
+  .bar { height: 8px; background: #1a2433; border-radius: 5px; overflow: hidden; margin: 5px 0; }
+  .bar > div { height: 100%; width: 0%; background: linear-gradient(90deg,#3d7bff,#59e0ff); transition: width .2s; }
+  button { pointer-events: auto; cursor: pointer; border: 0; border-radius: 7px;
+           padding: 9px 18px; font: inherit; font-weight: 700; color: #04121f;
+           background: linear-gradient(180deg,#7fe3ff,#39a9ff); }
+  button:disabled { opacity: .5; cursor: default; }
+  .small { font-size: 11px; color: #6b7a90; }
+  #log { white-space: pre-wrap; max-height: 120px; overflow: auto; color: #9fb0c8;
+         font-size: 11px; border-top: 1px solid #223; margin-top: 6px; padding-top: 5px; }
+</style>
+</head>
+<body>
+<div id="dos"></div>
+<div id="overlay">
+  <div class="panel">
+    <h1>bitcpm_dos — MiniCPM4 0.5B (TQ2_0) on DOSBox-X · js-dos</h1>
+    <div class="row q"><span class="k">Q:</span> What is the capital of France?</div>
+    <div class="row"><button id="start">▶ Start (load model &amp; run)</button>
+      <span class="small">&nbsp;~240 MB model is fetched in 3 parts, sha1-checked, then mapped into XMS. One query takes ~40 min on a fast host (emulated 486/Pentium).</span></div>
+    <div class="bar"><div id="bar"></div></div>
+    <div class="row" id="status"><span class="k">status:</span> idle</div>
+    <div class="row" id="answerRow" style="display:none"><span class="k">A:</span> <span class="a" id="answer">…</span></div>
+    <div class="row" id="timings" style="display:none"></div>
+    <div id="log"></div>
+  </div>
+</div>
+<script>
+"use strict";
+(function () {
+  const QUESTION = "What is the capital of France?";
+  const N_GEN = 4;
+  const MANIFEST_URL = "./model/manifest.json";
+  const BUNDLE_URL = "./bitcpm.jsdos";
+  const PATH_PREFIX = "./jsdos-dist/emulators/";
+  // dosbox.conf is passed both explicitly (to select the config path of the
+  // js-dos player, which is the only path that honours initFs) and inside the
+  // .jsdos bundle.  backend dosboxX, memsize=768, XMS+EMS on.
+  const CONF = [
+    "[sdl]", "autolock=false", "fullscreen=false", "output=surface",
+    "[dosbox]", "machine=svga_s3", "memsize=768",
+    "[cpu]", "core=dynamic", "cputype=auto", "cycles=max",
+    "[mixer]", "nosound=true",
+    "[render]", "frameskip=0", "aspect=false", "scaler=none",
+    "[dos]", "xms=true", "ems=true",
+    "[autoexec]", "mount c mnt", "c:", "cd csdpmi", "CWSDPMI.EXE", "cd ..",
+    'M0.EXE MODEL.BIN -z TOK.BIN --chat "' + QUESTION + '" --greedy -n ' + N_GEN,
+    "exit", ""
+  ].join("\n");
+
+  const $ = (id) => document.getElementById(id);
+  const STATUS = $("status"), BAR = $("bar"), LOG = $("log"),
+        ANSWER = $("answer"), ANSWER_ROW = $("answerRow"), TIMINGS = $("timings");
+  const START = $("start");
+  let props = null, ci = null, raw = "", phase = "idle", decodeSeen = 0, tPrefillDone = 0;
+
+  function log(s) { LOG.textContent += s + "\n"; LOG.scrollTop = LOG.scrollHeight; }
+  function status(s) { STATUS.innerHTML = '<span class="k">status:</span> ' + s; }
+  function progress(p) { BAR.style.width = Math.max(0, Math.min(100, p * 100)).toFixed(1) + "%"; }
+  function stripAnsi(s) { return s.replace(/\x1b\[[0-9;?]*[A-Za-z]/g, ""); }
+
+  async function sha1Hex(buf) {
+    const d = await crypto.subtle.digest("SHA-1", buf);
+    return Array.from(new Uint8Array(d)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  async function fetchParts(man) {
+    const parts = [];
+    let received = 0;
+    const total = man.total_size;
+    for (const p of man.parts) {
+      const url = "./model/" + p.name;
+      const resp = await fetch(url, { cache: "force-cache" });
+      if (!resp.ok) throw new Error("HTTP " + resp.status + " for " + url);
+      const reader = resp.body.getReader();
+      const buf = new Uint8Array(p.size);
+      let off = 0;
+      for (;;) {
+        const r = await reader.read();
+        if (r.done) break;
+        buf.set(r.value, off); off += r.value.length; received += r.value.length;
+        progress(received / total);
+        status("downloading model parts… " + (received / 1048576).toFixed(1) + " / " + (total / 1048576).toFixed(1) + " MB");
+      }
+      if (off !== p.size) throw new Error("short part " + p.name + ": " + off + " != " + p.size);
+      const ph = await sha1Hex(buf);
+      if (ph !== p.sha1) throw new Error("part sha1 mismatch " + p.name);
+      parts.push(buf);
+      log("part " + p.name + " ok (" + p.size + " B)");
+    }
+    const merged = new Uint8Array(total);
+    let o = 0;
+    for (const b of parts) { merged.set(b, o); o += b.length; }
+    parts.length = 0;
+    status("verifying model sha1…");
+    const full = await sha1Hex(merged);
+    if (full !== man.sha1) throw new Error("model sha1 mismatch: " + full);
+    log("model.bin sha1 ok: " + full);
+    return merged;
+  }
+
+  function parseStdout(msg) {
+    raw += stripAnsi(msg);
+    if (raw.length > 200000) raw = raw.slice(-120000);
+    // Keep only the tail after the last prompt echo to bound memory.
+    if (/mem after model load/.test(raw) && phase === "boot") {
+      phase = "prefill"; status("model mapped into XMS (largest free block ≈ 678 MB). Running prefill…");
+      log("model mapped into extended memory");
+    }
+    if (/loaded model:/.test(raw) && (phase === "prefill")) {
+      log("loaded model output seen");
+    }
+    const pm = raw.match(/prefill:\s*(\d+)\s+tokens in ([\d.]+)\s*s\s*=\s*([\d.]+)\s*tok\/s/);
+    if (pm && phase !== "decode" && phase !== "done") {
+      phase = "decode"; tPrefillDone = performance.now(); decodeSeen = 0;
+      TIMINGS.style.display = "block";
+      TIMINGS.innerHTML = '<span class="k">prefill:</span> <span class="ok">' + pm[1] + " tokens in " + pm[2] + " s = " + pm[3] + " tok/s</span> &nbsp; <span class=\"k\">decoding…</span>";
+      status("prefill done (" + pm[3] + " tok/s). Decoding greedy reply…");
+      log("prefill: " + pm[0]);
+    }
+    const ri = raw.lastIndexOf("reply: ");
+    if (ri >= 0) {
+      let rest = raw.slice(ri + 7);
+      const nl = rest.indexOf("\n");
+      if (nl >= 0) rest = rest.slice(0, nl);
+      const clean = rest.replace(/<\|im_end\|>/g, "").trim();
+      if (rest.length > 0) {
+        ANSWER_ROW.style.display = "block";
+        ANSWER.textContent = clean.length ? clean : "(…generating)";
+      }
+      // approximate live progress: count token-looking stdout messages after reply:
+      if (phase === "decode") {
+        status("decoding " + Math.min(decodeSeen, N_GEN) + "/" + N_GEN + " … " + clean);
+      }
+    }
+    const dm = raw.match(/decode:\s*(\d+)\s+tokens in ([\d.]+)\s*s\s*=\s*([\d.]+)\s*tok\/s/);
+    if (dm && phase !== "done") {
+      phase = "done";
+      TIMINGS.style.display = "block";
+      TIMINGS.innerHTML = TIMINGS.innerHTML.replace(/<span class="k">decoding…<\/span>/, "") +
+        ' &nbsp; <span class="k">decode:</span> <span class="ok">' + dm[1] + " tokens in " + dm[2] + " s = " + dm[3] + " tok/s</span>";
+      status('<span class="ok">done</span>');
+      progress(1);
+      log("decode: " + dm[0]);
+    }
+  }
+
+  async function start() {
+    START.disabled = true;
+    try {
+      status("loading manifest…"); log("fetch " + MANIFEST_URL);
+      const man = await (await fetch(MANIFEST_URL, { cache: "no-store" })).json();
+      log("manifest: " + man.name + " total=" + man.total_size);
+      const modelBytes = await fetchParts(man);
+      status("fetching DOS program bundle…");
+      const bundleBytes = new Uint8Array(await (await fetch(BUNDLE_URL, { cache: "no-store" })).arrayBuffer());
+      log("bundle " + BUNDLE_URL + " = " + bundleBytes.length + " B");
+      status("starting DOSBox-X (backend dosboxX, memsize=768)…");
+      log("creating emulator with initFs mnt/MODEL.BIN (" + modelBytes.length + " B)");
+
+      const el = $("dos");
+      props = Dos(el, {
+        dosboxConf: CONF,
+        jsdosConf: { version: "8" },
+        pathPrefix: PATH_PREFIX,
+        backend: "dosboxX",
+        workerThread: false,
+        initFs: [
+          bundleBytes,
+          { path: "mnt/MODEL.BIN", contents: modelBytes },
+        ],
+        onEvent: function (event, c) {
+          if (event === "ci-ready" && c) {
+            ci = c; phase = "boot";
+            status("DOS ready. Loading 240 MB model into XMS (several minutes)…");
+            log("ci-ready");
+            ci.events().onStdout(function (m) {
+              decodeSeen += 1;
+              try { parseStdout(m); } catch (e) { log("parse error: " + e.message); }
+            });
+            ci.events().onExit(function () { log("dos exited"); });
+          } else {
+            log("js-dos event: " + event);
+          }
+        },
+      });
+      props.setAutoStart(true);
+    } catch (e) {
+      status('<span class="err">error: ' + e.message + "</span>");
+      log("ERROR: " + (e && e.stack ? e.stack : e));
+      START.disabled = false;
+    }
+  }
+  START.addEventListener("click", start);
+
+  // Debug hook used by the headless verification harness.
+  window.__bitcpm = {
+    raw: function () { return raw; },
+    phase: function () { return phase; },
+    answer: function () { return ANSWER.textContent; },
+    timings: function () { return TIMINGS.textContent; },
+    status: function () { return STATUS.textContent; },
+    log: function () { return LOG.textContent; }
+  };
+})();
+</script>
+</body>
+</html>

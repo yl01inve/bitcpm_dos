@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bitcpm_dos — MiniCPM4 0.5B on DOS</title>
+<style>
+  :root { --fg:#e8eef7; --dim:#93a3b8; --acc:#59c2ff; --bg:#0b0f16; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: radial-gradient(1200px 600px at 50% -10%, #14243a 0%, var(--bg) 60%);
+         color: var(--fg); font-family: system-ui, "Noto Sans TC", sans-serif;
+         display: flex; align-items: center; justify-content: center; padding: 24px; }
+  main { max-width: 760px; text-align: center; }
+  h1 { font-size: clamp(26px, 5vw, 46px); margin: 0 0 6px; letter-spacing: .5px; }
+  h1 span { color: var(--acc); }
+  .sub { color: var(--dim); font-size: clamp(14px, 2.2vw, 18px); margin-bottom: 22px; }
+  .card { background: #0f1826cc; border: 1px solid #24354b; border-radius: 14px;
+          padding: 18px 20px; text-align: left; font-size: 15px; line-height: 1.7;
+          margin: 16px 0; }
+  .card b { color: var(--acc); }
+  code { background: #1b2a3d; padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+  a.btn { display: inline-block; margin: 14px 6px 4px; padding: 13px 28px;
+          border-radius: 10px; background: linear-gradient(180deg,#7fe3ff,#39a9ff);
+          color: #04121f; font-weight: 800; text-decoration: none; font-size: 17px; }
+  a.btn.alt { background: #1b2a3d; color: var(--acc); border: 1px solid #2c4059; }
+  footer { color: var(--dim); font-size: 12px; margin-top: 20px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>bitcpm<span>_dos</span></h1>
+  <div class="sub">
+    MiniCPM4 0.5B (TQ2_0, 2-bit) 在 DOSBox-X 上真實推論<br>
+    MiniCPM4 0.5B (TQ2_0 ternary) really running inside DOSBox-X in your browser
+  </div>
+
+  <div class="card">
+    <b>瀏覽器 DEMO / Browser demo</b><br>
+    按 Start 後，頁面會下載 243 MB 模型（3 個 &lt;95 MB 的分割檔、SHA-1 驗證）、
+    用 js-dos 啟動 DOSBox-X（<code>memsize=768</code>, <code>xms=true</code>），
+    把模型以 <code>initFs</code> 注入 DOS 檔案系統，再執行 <code>M0.EXE</code>。
+    全程約 40 分鐘，會即時顯示 prefill / decode 進度與 tok/s。
+  </div>
+
+  <a class="btn" href="./demo/">▶ 開啟 DOS DEMO / Open the demo</a>
+  <a class="btn alt" href="https://github.com/yl01inve/bitcpm_dos">GitHub repo</a>
+
+  <div class="card">
+    <b>量測 / Measured</b><br>
+    Native x86-64：prefill ~2.1 tok/s、decode ~2.3 tok/s<br>
+    DOSBox-X / js-dos：prefill <b>0.0088 tok/s</b>、decode <b>0.0112 tok/s</b><br>
+    Q: <code>What is the capital of France?</code> → A: <b>Paris</b>
+  </div>
+
+  <a href="./demo/evidence/verify_final.png">
+    <img src="./demo/evidence/verify_final.png" alt="headless Chrome run: DOSBox-X shows reply Paris"
+         style="width:100%;border:1px solid #24354b;border-radius:12px;margin-top:8px">
+  </a>
+
+  <footer>
+    karpathy/llama2.c (MIT) · MiniCPM4/OpenBMB (Apache-2.0) · js-dos (GPL-2.0) · DOSBox-X (GPL-2.0) · CWSDPMI
+  </footer>
+</main>
+</body>
+</html>

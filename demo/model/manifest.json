@@ -1,0 +1,29 @@
+{
+ "name": "MiniCPM4-0.5B-CANN TQ2_0 (MC4C)",
+ "file": "model.bin",
+ "total_size": 243077436,
+ "sha1": "83a9001c4f5ec98525bb6357531cb9adb60e7c0c",
+ "part_size": 81025812,
+ "parts": [
+  {
+   "name": "model.bin.part0",
+   "size": 81025812,
+   "sha1": "558aa4f4b8935f0db934461f045851b71e712d90"
+  },
+  {
+   "name": "model.bin.part1",
+   "size": 81025812,
+   "sha1": "cdb1e4567c69ccfae283db6eb592515f5b9500b4"
+  },
+  {
+   "name": "model.bin.part2",
+   "size": 81025812,
+   "sha1": "0edc6bdaf6bcfde767c999014919aaeb753e790a"
+  }
+ ],
+ "tokenizer": {
+  "name": "tokenizer.bin",
+  "size": 1087734,
+  "sha1": "ac8c75cb296af6892ca919a369b624cfef2677e1"
+ }
+}

@@ -1,0 +1,16 @@
+# 大型暫存檔／Large scratch artifacts — kept on disk, not committed
+# (the split parts in demo/model/ ARE committed; these originals are not)
+/model/
+/ref/
+/native/
+/jsdos/
+/evidence/
+/convert/out/model.bin
+/convert/out/tokenizer.bin
+/test/*.exe
+/test/*.EXE
+*.o
+*.pyc
+__pycache__/
+main.log
+*/screen.png
